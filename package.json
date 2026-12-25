@@ -1,7 +1,7 @@
 {
   "name": "java-sercher",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "module",
   "description": "ランダム性のない4択テスト向けマスターマインド型推論・解答メモWebアプリ",
   "scripts": {

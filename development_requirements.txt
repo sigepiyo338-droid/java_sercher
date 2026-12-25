@@ -42,6 +42,4 @@ development requirements(開発要件)
 ・google cloudrun、google firestore、google app script(google workspace)、Firebase Authenticationのうち、水晶の組み合わせをおすすめ順に教えてほしい。ほかに推奨のサービスがあれば教えてほしい。
 ・初回生成時に「githubリポジトリ」「更新履歴」「バージョン数(メジャー/マイナー/マイクロ方式)」も生成希望
 ・2回目以降の生成時に「gituhub push(fetch)」「更新履歴追記」「バージョン数更新」も実行希望
-
-【その他の知りたい情報】
-・各サービスへのデプロイ方法など稼働開始までの作業手順を知りたい。
+・各サービスへのデプロイ方法など稼働開始までの作業手順をテキスト形式で生成してほしい。
