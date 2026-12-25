@@ -1,0 +1,31 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // ユーザー自身の設定・受験回数・各章データ（本人のみ読み書き可）
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+
+      match /chapters/{chapterId} {
+        allow read, write: if request.auth != null && request.auth.uid == userId;
+      }
+    }
+
+    // 全問正解した章のみ全ユーザー共有（ログインユーザーのみ閲覧・満点データ更新可、削除不可）
+    match /shared_chapters/{chapterId} {
+      allow read: if request.auth != null;
+      allow create, update: if request.auth != null
+        && request.resource.data.chapterNumber is int
+        && request.resource.data.chapterNumber >= 1
+        && request.resource.data.chapterNumber <= 17
+        && request.resource.data.questionCount is int
+        && request.resource.data.questionCount >= 1
+        && request.resource.data.questionCount <= 50
+        && request.resource.data.answers is list
+        && request.resource.data.answers.size() == request.resource.data.questionCount
+        && request.resource.data.contributorCount is int
+        && request.resource.data.contributorCount >= 1;
+      allow delete: if false;
+    }
+  }
+}
