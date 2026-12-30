@@ -33,6 +33,7 @@ development requirements(開発要件)
 ・受験する端末は指定されており、Raspberry Pi OS。
 ・名前もわからないブラウザで受験。メモ帳の開き方もわからないが、ブラウザの別タブURL欄に簡単なメモ書きは可能。
 ・スマートフォンは受験直前と受験後使用可能。
+・githubのユーザー名はsigepiyo338-droid
 
 【その他の希望要件】
 ・webアプリ希望
